@@ -1,0 +1,6 @@
+{
+  "name": "AI Student Timetable Generator",
+  "description": "Intelligent timetable and study schedule generator powered by Gemini, optimizing classes, study blocks, exam prep, and personal balance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
