@@ -185,14 +185,14 @@ export default function App() {
       
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed bottom-20 right-6 z-50 animate-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-2 duration-150">
           <div
-            className={`px-4 py-3 rounded-xl shadow-lg border flex items-center gap-2.5 text-xs font-semibold ${
+            className={`px-3.5 py-2.5 rounded-md shadow-md border flex items-center gap-2 text-xs font-medium ${
               notification.type === 'success'
-                ? 'bg-emerald-900 text-emerald-100 border-emerald-700'
+                ? 'bg-slate-900 text-emerald-400 border-slate-800'
                 : notification.type === 'error'
-                ? 'bg-rose-900 text-rose-100 border-rose-700'
-                : 'bg-slate-900 text-white border-slate-700'
+                ? 'bg-slate-900 text-rose-400 border-slate-800'
+                : 'bg-slate-900 text-slate-200 border-slate-800'
             }`}
           >
             {notification.type === 'success' ? (
@@ -200,7 +200,7 @@ export default function App() {
             ) : notification.type === 'error' ? (
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             ) : (
-              <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
+              <Sparkles className="w-4 h-4 text-slate-400 shrink-0" />
             )}
             <span>{notification.message}</span>
           </div>
@@ -220,7 +220,7 @@ export default function App() {
       />
 
       {/* Main App Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
         
         {/* Printable View Title (Only visible during print) */}
         <div className="hidden print:block mb-6 border-b border-slate-300 pb-4">
@@ -232,12 +232,12 @@ export default function App() {
 
         {/* Loading Banner when generating */}
         {isGenerating && (
-          <div className="bg-indigo-600 text-white p-4 rounded-2xl shadow-sm flex items-center justify-between gap-4 animate-pulse">
+          <div className="bg-slate-900 text-slate-100 p-3.5 rounded-lg border border-slate-800 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Loader2 className="w-5 h-5 animate-spin text-indigo-200" />
+              <Loader2 className="w-4 h-4 animate-spin text-slate-400 shrink-0" />
               <div>
-                <p className="text-sm font-bold">Gemini AI is analyzing your workload & energy curve...</p>
-                <p className="text-xs text-indigo-200">
+                <p className="text-xs font-semibold text-slate-100">Gemini AI is analyzing your workload & energy curve...</p>
+                <p className="text-[11px] text-slate-400">
                   Resolving conflicts, clustering deep work for {profile.chronotype.replace('_', ' ')} hours, and spacing repetition.
                 </p>
               </div>
@@ -277,7 +277,7 @@ export default function App() {
             )}
 
             {/* Conversational AI Timetable Tuning Bar */}
-            <div className="print:hidden pt-2">
+            <div className="print:hidden pt-1">
               <AiAdjusterBar
                 onRefine={handleRefine}
                 isRefining={isRefining}
@@ -286,19 +286,19 @@ export default function App() {
           </>
         ) : (
           /* Empty / Initial State */
-          <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto shadow-xs space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
-              <Calendar className="w-6 h-6" />
+          <div className="bg-white rounded-lg border border-slate-200 p-10 text-center max-w-md mx-auto space-y-3">
+            <div className="w-9 h-9 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
+              <Calendar className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">Generate Your Smart Student Timetable</h2>
+              <h2 className="text-sm font-semibold text-slate-900">Generate Your Smart Student Timetable</h2>
               <p className="text-xs text-slate-500 mt-1">
                 Customize your courses, exam targets, and biological chronotype to create an optimized weekly timetable.
               </p>
             </div>
             <button
               onClick={() => handleGenerate()}
-              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
+              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-md transition-colors"
             >
               Generate Weekly Timetable
             </button>

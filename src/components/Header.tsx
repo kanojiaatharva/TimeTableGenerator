@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Calendar,
-  Sparkles,
+  RefreshCw,
   Download,
   Printer,
   SlidersHorizontal,
@@ -10,7 +10,6 @@ import {
   ChevronDown,
   BookOpen,
   FileDown,
-  Share2
 } from 'lucide-react';
 import { PRESET_PROFILES } from '../data/presets';
 import { StudentProfile, TimetableResult } from '../types';
@@ -58,32 +57,32 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs print:hidden">
+    <header className="bg-white/95 border-b border-slate-200 sticky top-0 z-30 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
+        <div className="flex items-center justify-between h-14 gap-2 sm:gap-4">
           
           {/* Logo & Title */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shadow-indigo-200 shrink-0">
-              <Calendar className="w-5 h-5" />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-7 h-7 rounded-md bg-slate-900 text-white flex items-center justify-center shrink-0">
+              <Calendar className="w-3.5 h-3.5" strokeWidth={2.25} />
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold text-slate-900 tracking-tight truncate">
+            <div className="min-w-0 leading-tight">
+              <div className="flex items-baseline gap-2">
+                <h1 className="text-[13px] font-semibold text-slate-900 tracking-tight truncate">
                   AI Timetable Generator
                 </h1>
-                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                <span className="hidden md:inline text-[11px] font-medium text-slate-400">
                   Gemini 3.8
                 </span>
               </div>
-              <p className="text-xs text-slate-500 truncate">
+              <p className="text-[11px] text-slate-500 truncate">
                 {profile.studentName} · {profile.major || 'Student'} ({profile.courses.length} courses)
               </p>
             </div>
           </div>
 
           {/* Navigation View Switcher */}
-          <nav className="hidden sm:flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200" aria-label="View switcher">
+          <nav className="hidden sm:flex items-center bg-slate-100 p-0.5 rounded-md" aria-label="View switcher">
             <button
               id="view-week-btn"
               onClick={() => setActiveView('week')}
@@ -203,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
                       }}
                       className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2"
                     >
-                      <Calendar className="w-4 h-4 text-indigo-600" />
+                      <Calendar className="w-4 h-4 text-slate-500" />
                       <div>
                         <p className="font-medium">iCalendar (.ics)</p>
                         <p className="text-[10px] text-slate-400">Google / Apple / Outlook</p>
@@ -241,13 +240,13 @@ export const Header: React.FC<HeaderProps> = ({
               id="ai-generate-btn"
               onClick={onGenerate}
               disabled={isGenerating}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold text-white transition-all shadow-xs ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-white transition-colors ${
                 isGenerating
-                  ? 'bg-indigo-400 cursor-not-allowed'
-                  : 'bg-indigo-600 hover:bg-indigo-700 active:scale-98 shadow-indigo-200'
+                  ? 'bg-slate-400 cursor-not-allowed'
+                  : 'bg-slate-900 hover:bg-slate-700'
               }`}
             >
-              <Sparkles className={`w-3.5 h-3.5 ${isGenerating ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? 'animate-spin' : ''}`} />
               <span>{isGenerating ? 'AI Generating...' : 'Generate with AI'}</span>
             </button>
           </div>

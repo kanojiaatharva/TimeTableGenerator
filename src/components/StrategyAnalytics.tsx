@@ -55,38 +55,38 @@ export const StrategyAnalytics: React.FC<StrategyAnalyticsProps> = ({
   const activeFatigue = fatigueColors[fatigueScore] || fatigueColors.Low;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       
       {/* Top Overview Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="flex items-center justify-between text-slate-500 mb-1">
-            <span className="text-xs font-semibold">Weekly Study Hours</span>
-            <BookOpen className="w-4 h-4 text-indigo-500" />
+            <span className="text-xs font-medium">Weekly Study Hours</span>
+            <BookOpen className="w-3.5 h-3.5 text-slate-400" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">
+            <span className="text-xl font-bold text-slate-900">
               {actualScheduledStudyHours.toFixed(1)}h
             </span>
             <span className="text-xs text-slate-400">
               / {totalCourseTargetHours}h target
             </span>
           </div>
-          <p className="text-[11px] text-emerald-600 font-medium mt-1">
+          <p className="text-[11px] text-slate-500 font-medium mt-1">
             {actualScheduledStudyHours >= totalCourseTargetHours
               ? '100% Target Met'
               : `${Math.round((actualScheduledStudyHours / Math.max(1, totalCourseTargetHours)) * 100)}% Scheduled`}
           </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="flex items-center justify-between text-slate-500 mb-1">
-            <span className="text-xs font-semibold">In-Class & Lab Time</span>
-            <Clock className="w-4 h-4 text-blue-500" />
+            <span className="text-xs font-medium">In-Class & Lab Time</span>
+            <Clock className="w-3.5 h-3.5 text-slate-400" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">
+            <span className="text-xl font-bold text-slate-900">
               {actualClassHours.toFixed(1)}h
             </span>
             <span className="text-xs text-slate-400">per week</span>
@@ -96,10 +96,10 @@ export const StrategyAnalytics: React.FC<StrategyAnalyticsProps> = ({
           </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="flex items-center justify-between text-slate-500 mb-1">
-            <span className="text-xs font-semibold">Cognitive Chronotype</span>
-            <Zap className="w-4 h-4 text-amber-500" />
+            <span className="text-xs font-medium">Cognitive Chronotype</span>
+            <Zap className="w-3.5 h-3.5 text-slate-400" />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-xl font-bold text-slate-900 capitalize">
@@ -111,18 +111,18 @@ export const StrategyAnalytics: React.FC<StrategyAnalyticsProps> = ({
           </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="flex items-center justify-between text-slate-500 mb-1">
-            <span className="text-xs font-semibold">Fatigue Risk Index</span>
-            <HeartPulse className="w-4 h-4 text-rose-500" />
+            <span className="text-xs font-medium">Fatigue Risk Index</span>
+            <HeartPulse className="w-3.5 h-3.5 text-slate-400" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className={`text-2xl font-bold ${activeFatigue.text}`}>
+            <span className={`text-xl font-bold ${activeFatigue.text}`}>
               {fatigueScore}
             </span>
             <span className="text-xs text-slate-400">burnout risk</span>
           </div>
-          <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
+          <div className="w-full bg-slate-100 rounded-full h-1 mt-2 overflow-hidden">
             <div
               className={`h-full ${activeFatigue.bar}`}
               style={{
@@ -135,72 +135,72 @@ export const StrategyAnalytics: React.FC<StrategyAnalyticsProps> = ({
       </div>
 
       {/* AI Pedagogical Strategy Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         {/* Chronotype & Deep Work Plan */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-lg border border-slate-200 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <Brain className="w-4 h-4" />
+            <div className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center">
+              <Brain className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Chronotype & Focus Optimization</h3>
-              <p className="text-xs text-slate-500">Biological alignment for high-load learning</p>
+              <h3 className="text-xs font-semibold text-slate-900">Chronotype & Focus Optimization</h3>
+              <p className="text-[11px] text-slate-500">Biological alignment for high-load learning</p>
             </div>
           </div>
-          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-md border border-slate-200">
             {strategy?.chronotypeOptimization ||
               'Your high-difficulty coursework is clustered during your alert focus periods, reserving lower-energy windows for routine tasks and reviews.'}
           </p>
         </div>
 
         {/* Spaced Repetition Architecture */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-lg border border-slate-200 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4" />
+            <div className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center">
+              <TrendingUp className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Spaced Repetition & Retention Plan</h3>
-              <p className="text-xs text-slate-500">Evidence-based intervals to prevent forgetting curve</p>
+              <h3 className="text-xs font-semibold text-slate-900">Spaced Repetition & Retention Plan</h3>
+              <p className="text-[11px] text-slate-500">Evidence-based intervals to prevent forgetting curve</p>
             </div>
           </div>
-          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-md border border-slate-200">
             {strategy?.spacedRepetitionPlan ||
               'Sessions alternate between conceptual acquisition and active retrieval practice 48-72 hours later to reinforce synaptic plasticity.'}
           </p>
         </div>
 
         {/* Burnout Prevention & Buffer Rules */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-lg border border-slate-200 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center">
+              <ShieldCheck className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Burnout Shield & Well-Being</h3>
-              <p className="text-xs text-slate-500">Cognitive sustainability and recovery habits</p>
+              <h3 className="text-xs font-semibold text-slate-900">Burnout Shield & Well-Being</h3>
+              <p className="text-[11px] text-slate-500">Cognitive sustainability and recovery habits</p>
             </div>
           </div>
-          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-md border border-slate-200">
             {strategy?.burnoutPreventionAdvice ||
               'Protected sleep hours and designated meal resets provide mental recharge intervals to sustain high academic performance.'}
           </p>
         </div>
 
         {/* Subject Hour Allocation Breakdown */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-lg border border-slate-200 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <BarChart2 className="w-4 h-4" />
+            <div className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center">
+              <BarChart2 className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Course Workload Distribution</h3>
-              <p className="text-xs text-slate-500">Weekly study targets per subject</p>
+              <h3 className="text-xs font-semibold text-slate-900">Course Workload Distribution</h3>
+              <p className="text-[11px] text-slate-500">Weekly study targets per subject</p>
             </div>
           </div>
 
-          <div className="space-y-2.5 pt-1">
+          <div className="space-y-2 pt-1">
             {profile.courses.map((course) => {
               const target = course.weeklyStudyTargetHours || 4;
               const maxTarget = Math.max(...profile.courses.map((c) => c.weeklyStudyTargetHours || 4), 10);
@@ -209,16 +209,16 @@ export const StrategyAnalytics: React.FC<StrategyAnalyticsProps> = ({
               return (
                 <div key={course.id} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-800 flex items-center gap-1.5">
+                    <span className="font-medium text-slate-800 flex items-center gap-1.5">
                       <span
-                        className="w-2.5 h-2.5 rounded-full"
+                        className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: course.color }}
                       />
                       {course.code} – {course.name}
                     </span>
-                    <span className="font-mono text-slate-500">{target}h / wk</span>
+                    <span className="font-mono text-[11px] text-slate-500">{target}h / wk</span>
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{ width: `${percentage}%`, backgroundColor: course.color }}

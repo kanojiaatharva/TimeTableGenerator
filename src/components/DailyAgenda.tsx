@@ -99,7 +99,7 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
     <div className="space-y-6">
       
       {/* Day Selector Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
         {DAYS_OF_WEEK.map((day) => {
           const isToday = day === todayName;
           const isSelected = day === selectedDay;
@@ -109,21 +109,21 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
             <button
               key={day}
               onClick={() => setSelectedDay(day)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 border ${
                 isSelected
-                  ? 'bg-indigo-600 text-white shadow-xs shadow-indigo-200'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? 'bg-slate-900 border-slate-900 text-white'
+                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
               <span>{day}</span>
               {isToday && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  isSelected ? 'bg-indigo-500 text-white' : 'bg-indigo-100 text-indigo-700'
+                <span className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${
+                  isSelected ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'
                 }`}>
                   Today
                 </span>
               )}
-              <span className={`text-[10px] ${isSelected ? 'text-indigo-200' : 'text-slate-400'}`}>
+              <span className={`text-[10px] ${isSelected ? 'text-slate-400' : 'text-slate-400'}`}>
                 {count}
               </span>
             </button>
@@ -137,23 +137,23 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
         <div className="lg:col-span-2 space-y-4">
           
           {/* Day Summary Card */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-white p-3.5 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900">{selectedDay}&apos;s Agenda</h2>
-                <span className="text-xs text-slate-400 font-medium">
+                <h2 className="text-sm font-semibold text-slate-900">{selectedDay}&apos;s Agenda</h2>
+                <span className="text-xs text-slate-400 font-normal">
                   {daySlots.length} scheduled events
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-500 mt-0.5">
                 {completedCount} of {daySlots.length} completed ({progressPercent}%)
               </p>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-48 bg-slate-100 rounded-full h-2.5 overflow-hidden">
+            <div className="w-40 bg-slate-100 rounded-full h-1.5 overflow-hidden">
               <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                className="bg-slate-900 h-full rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -177,8 +177,8 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                   <div
                     key={slot.id}
                     onClick={() => onSelectSlot(slot)}
-                    style={{ borderLeftColor: slot.courseColor || '#6366f1', borderLeftWidth: '4px' }}
-                    className={`bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:shadow-md transition-all cursor-pointer flex items-start justify-between gap-4 ${
+                    style={{ borderLeftColor: slot.courseColor || '#52525b', borderLeftWidth: '3px' }}
+                    className={`bg-white p-3.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer flex items-start justify-between gap-4 ${
                       slot.completed ? 'bg-slate-50/80 opacity-70' : ''
                     }`}
                   >
@@ -188,24 +188,24 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                           e.stopPropagation();
                           onToggleComplete(slot.id);
                         }}
-                        className="mt-0.5 text-slate-400 hover:text-emerald-600 transition-colors shrink-0"
+                        className="mt-0.5 text-slate-400 hover:text-slate-700 transition-colors shrink-0"
                       >
                         {slot.completed ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         ) : (
-                          <Circle className="w-5 h-5 hover:text-indigo-600" />
+                          <Circle className="w-4 h-4 text-slate-300 hover:text-slate-600" />
                         )}
                       </button>
 
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
                           {slot.courseCode && (
-                            <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">
+                            <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
                               {slot.courseCode}
                             </span>
                           )}
                           <h3
-                            className={`text-sm font-semibold truncate ${
+                            className={`text-xs font-semibold truncate ${
                               slot.completed ? 'text-slate-400 line-through' : 'text-slate-900'
                             }`}
                           >
@@ -214,12 +214,12 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-1">
-                          <span className="flex items-center gap-1 font-medium text-slate-700">
-                            <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          <span className="flex items-center gap-1 font-medium text-slate-700 text-[11px]">
+                            <Clock className="w-3 h-3 text-slate-400" />
                             {slot.startTime} – {slot.endTime}
                           </span>
                           {slot.roomOrLocation && (
-                            <span className="flex items-center gap-1">
+                            <span className="flex items-center gap-1 text-[11px]">
                               <MapPin className="w-3 h-3 text-slate-400" />
                               {slot.roomOrLocation}
                             </span>
@@ -230,9 +230,9 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                         </div>
 
                         {slot.notesOrAdvice && (
-                          <div className="mt-2 text-xs text-indigo-950 bg-indigo-50/60 p-2 rounded-lg border border-indigo-100/80 flex items-start gap-1.5">
-                            <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
-                            <span>{slot.notesOrAdvice}</span>
+                          <div className="mt-2 text-xs text-slate-700 bg-slate-50 p-2 rounded-md border border-slate-200 flex items-start gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                            <span className="text-[11px] leading-relaxed">{slot.notesOrAdvice}</span>
                           </div>
                         )}
                       </div>
@@ -245,7 +245,7 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                           e.stopPropagation();
                           handleStartTimer(slot, 25);
                         }}
-                        className="shrink-0 px-2.5 py-1 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors flex items-center gap-1"
+                        className="shrink-0 px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md transition-colors flex items-center gap-1"
                         title="Start Pomodoro Sprint for this block"
                       >
                         <Play className="w-3 h-3" />
@@ -261,25 +261,25 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
 
         {/* Right 1 Col: Integrated Pomodoro Focus Sprint Widget */}
         <div className="space-y-4">
-          <div className="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-5 rounded-2xl shadow-sm space-y-4">
+          <div className="bg-slate-900 text-slate-100 p-4 rounded-lg border border-slate-800 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-200 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-indigo-400" /> Focus Sprint
+              <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-slate-400" /> Focus Sprint
               </span>
               <button
                 onClick={playChime}
                 title="Test audio alert chime"
-                className="text-slate-400 hover:text-white p-1 rounded"
+                className="text-slate-400 hover:text-slate-200 p-1 rounded"
               >
-                <Volume2 className="w-4 h-4" />
+                <Volume2 className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="text-center py-3">
-              <p className="text-4xl font-extrabold tracking-tight font-mono text-white">
+            <div className="text-center py-2">
+              <p className="text-3xl font-semibold tracking-tight font-mono text-white">
                 {formatTimer(timeLeft)}
               </p>
-              <p className="text-xs text-indigo-200 mt-1 truncate">
+              <p className="text-[11px] text-slate-400 mt-1 truncate">
                 {activeSlotForTimer ? activeSlotForTimer.title : 'Select a study session to begin'}
               </p>
             </div>
@@ -288,9 +288,9 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
             <div className="flex items-center justify-center gap-2">
               <button
                 onClick={() => setIsTimerRunning(!isTimerRunning)}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition-all shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-slate-100 text-slate-900 text-xs font-medium transition-colors"
               >
-                {isTimerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                {isTimerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{isTimerRunning ? 'Pause' : 'Start Focus'}</span>
               </button>
               <button
@@ -298,10 +298,10 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                   setIsTimerRunning(false);
                   setTimeLeft(timerDuration);
                 }}
-                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-colors"
+                className="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-colors"
                 title="Reset Timer"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-3.5 h-3.5" />
               </button>
             </div>
 
@@ -313,8 +313,8 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                   setTimeLeft(25 * 60);
                   setIsTimerRunning(false);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium ${
-                  timerDuration === 25 * 60 ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                className={`px-2 py-0.5 rounded text-[11px] font-medium ${
+                  timerDuration === 25 * 60 ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 25 min
@@ -325,8 +325,8 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                   setTimeLeft(50 * 60);
                   setIsTimerRunning(false);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium ${
-                  timerDuration === 50 * 60 ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                className={`px-2 py-0.5 rounded text-[11px] font-medium ${
+                  timerDuration === 50 * 60 ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 50 min
@@ -337,8 +337,8 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
                   setTimeLeft(5 * 60);
                   setIsTimerRunning(false);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium ${
-                  timerDuration === 5 * 60 ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                className={`px-2 py-0.5 rounded text-[11px] font-medium ${
+                  timerDuration === 5 * 60 ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 5m Break
@@ -347,12 +347,12 @@ export const DailyAgenda: React.FC<DailyAgendaProps> = ({
           </div>
 
           {/* AI Strategy Quick Tip Card */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+          <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
+              <div className="w-5 h-5 rounded bg-slate-100 text-slate-600 flex items-center justify-center">
+                <Sparkles className="w-3 h-3" />
               </div>
-              <h4 className="text-xs font-bold text-slate-900">Today&apos;s Cognitive Strategy</h4>
+              <h4 className="text-xs font-semibold text-slate-900">Today&apos;s Cognitive Strategy</h4>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
               {timetable.strategy?.chronotypeOptimization ||

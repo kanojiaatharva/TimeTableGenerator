@@ -69,57 +69,57 @@ export const SlotModal: React.FC<SlotModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-lg max-w-lg w-full shadow-lg border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-100">
         
-        {/* Header with Course Color Banner */}
-        <div
-          className="p-5 text-white flex items-start justify-between relative"
-          style={{ backgroundColor: draft.courseColor || '#4f46e5' }}
-        >
-          <div className="min-w-0 pr-6">
-            <div className="flex items-center gap-2 mb-1">
+        {/* Top Accent Strip */}
+        <div className="h-1 w-full" style={{ backgroundColor: draft.courseColor || '#52525b' }} />
+
+        {/* Header */}
+        <div className="p-4 border-b border-slate-200 flex items-start justify-between">
+          <div className="min-w-0 pr-4">
+            <div className="flex items-center gap-1.5 mb-1">
               {draft.courseCode && (
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/20 text-white uppercase tracking-wider">
+                <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 uppercase">
                   {draft.courseCode}
                 </span>
               )}
-              <span className="text-[11px] font-medium capitalize bg-black/20 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-medium capitalize text-slate-500">
                 {draft.category.replace('_', ' ')}
               </span>
             </div>
-            <h3 className="text-lg font-bold tracking-tight text-white leading-snug">
+            <h3 className="text-sm font-semibold tracking-tight text-slate-900 leading-snug">
               {draft.title}
             </h3>
           </div>
 
           <button
             onClick={onClose}
-            className="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+            className="text-slate-400 hover:text-slate-700 p-1 rounded-md transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-4">
+        <div className="p-4 space-y-3">
           
           {/* View Mode */}
           {!isEditing ? (
             <div className="space-y-4">
               {/* Timing & Location */}
-              <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
+              <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-md border border-slate-200 text-xs">
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Scheduled Time</span>
-                  <div className="flex items-center gap-1 font-semibold text-slate-800 mt-0.5">
-                    <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                  <span className="text-slate-400 block text-[10px] uppercase font-medium tracking-wider">Scheduled Time</span>
+                  <div className="flex items-center gap-1 font-medium text-slate-800 mt-0.5 text-xs">
+                    <Clock className="w-3.5 h-3.5 text-slate-400" />
                     <span>{draft.day}, {draft.startTime} – {draft.endTime}</span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Location</span>
-                  <div className="flex items-center gap-1 font-semibold text-slate-800 mt-0.5">
-                    <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                  <span className="text-slate-400 block text-[10px] uppercase font-medium tracking-wider">Location</span>
+                  <div className="flex items-center gap-1 font-medium text-slate-800 mt-0.5 text-xs">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
                     <span>{draft.roomOrLocation || 'Not specified'}</span>
                   </div>
                 </div>
@@ -127,12 +127,12 @@ export const SlotModal: React.FC<SlotModalProps> = ({
 
               {/* AI Coaching Note */}
               {draft.notesOrAdvice && (
-                <div className="bg-indigo-50/70 border border-indigo-100 p-3.5 rounded-xl text-xs space-y-1">
-                  <div className="flex items-center gap-1.5 text-indigo-900 font-bold text-[11px]">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                <div className="bg-slate-50 border border-slate-200 p-3 rounded-md text-xs space-y-1">
+                  <div className="flex items-center gap-1.5 text-slate-800 font-semibold text-[11px]">
+                    <Sparkles className="w-3.5 h-3.5 text-slate-500" />
                     <span>AI Scheduling Rationale & Study Goal</span>
                   </div>
-                  <p className="text-indigo-950 leading-relaxed">
+                  <p className="text-slate-600 leading-relaxed text-xs">
                     {draft.notesOrAdvice}
                   </p>
                 </div>
@@ -140,16 +140,16 @@ export const SlotModal: React.FC<SlotModalProps> = ({
 
               {/* Dynamic AI Study Technique Recommendation */}
               {smartTip ? (
-                <div className="bg-amber-50 border border-amber-200 p-3.5 rounded-xl text-xs space-y-1 animate-in fade-in duration-200">
-                  <div className="flex items-center gap-1.5 text-amber-900 font-bold text-[11px]">
-                    <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                <div className="bg-slate-50 border border-slate-200 p-3 rounded-md text-xs space-y-1 animate-in fade-in duration-150">
+                  <div className="flex items-center gap-1.5 text-slate-800 font-semibold text-[11px]">
+                    <Lightbulb className="w-3.5 h-3.5 text-slate-500" />
                     <span>{smartTip.techniqueName}</span>
                   </div>
-                  <p className="text-amber-950 leading-relaxed">
+                  <p className="text-slate-600 leading-relaxed text-xs">
                     {smartTip.actionableGuidance}
                   </p>
                   {smartTip.recommendedInterval && (
-                    <p className="text-[10px] text-amber-800/80 font-medium pt-1">
+                    <p className="text-[10px] text-slate-500 font-medium pt-0.5">
                       Target Rhythm: {smartTip.recommendedInterval}
                     </p>
                   )}
@@ -158,9 +158,9 @@ export const SlotModal: React.FC<SlotModalProps> = ({
                 <button
                   onClick={handleFetchSmartTip}
                   disabled={aiTipLoading}
-                  className="w-full flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition-colors"
+                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors"
                 >
-                  <Sparkles className={`w-3.5 h-3.5 ${aiTipLoading ? 'animate-spin' : ''}`} />
+                  <Sparkles className={`w-3.5 h-3.5 text-slate-400 ${aiTipLoading ? 'animate-spin' : ''}`} />
                   <span>{aiTipLoading ? 'Generating cognitive technique...' : 'Ask AI for High-Yield Study Technique'}</span>
                 </button>
               )}
@@ -305,7 +305,7 @@ export const SlotModal: React.FC<SlotModalProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveEdit}
-                  className="flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs"
+                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Save Changes</span>

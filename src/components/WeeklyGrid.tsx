@@ -21,17 +21,17 @@ interface WeeklyGridProps {
 }
 
 const CATEGORY_STYLES: Record<string, { bg: string; text: string; border: string; label: string }> = {
-  lecture: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', label: 'Lecture' },
-  lab: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', label: 'Lab / Practicum' },
-  seminar: { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', label: 'Seminar' },
-  study_deep: { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', label: 'Deep Study' },
-  study_review: { bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-200', label: 'Review / Anki' },
-  exam_prep: { bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', label: 'Exam Prep' },
-  break: { bg: 'bg-slate-50', text: 'text-slate-600', border: 'border-slate-200', label: 'Break' },
-  meal: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', label: 'Meal' },
-  workout: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', label: 'Workout / Health' },
-  commitment: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200', label: 'Commitment' },
-  free_buffer: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200', label: 'Buffer / Flex' },
+  lecture: { bg: 'bg-white', text: 'text-slate-900', border: 'border-slate-200', label: 'Lecture' },
+  lab: { bg: 'bg-white', text: 'text-slate-900', border: 'border-slate-200', label: 'Lab / Practicum' },
+  seminar: { bg: 'bg-white', text: 'text-slate-900', border: 'border-slate-200', label: 'Seminar' },
+  study_deep: { bg: 'bg-slate-50/80', text: 'text-slate-900', border: 'border-slate-200', label: 'Deep Study' },
+  study_review: { bg: 'bg-slate-50/80', text: 'text-slate-900', border: 'border-slate-200', label: 'Review / Anki' },
+  exam_prep: { bg: 'bg-slate-50/80', text: 'text-slate-900', border: 'border-slate-200', label: 'Exam Prep' },
+  break: { bg: 'bg-slate-50/40', text: 'text-slate-600', border: 'border-dashed border-slate-200', label: 'Break' },
+  meal: { bg: 'bg-slate-50/50', text: 'text-slate-700', border: 'border-slate-200', label: 'Meal' },
+  workout: { bg: 'bg-white', text: 'text-slate-900', border: 'border-slate-200', label: 'Workout / Health' },
+  commitment: { bg: 'bg-slate-50/60', text: 'text-slate-800', border: 'border-slate-200', label: 'Commitment' },
+  free_buffer: { bg: 'bg-slate-50/40', text: 'text-slate-600', border: 'border-dashed border-slate-200', label: 'Buffer / Flex' },
 };
 
 // Standard hours range: 7 AM to 10 PM
@@ -68,12 +68,12 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
   const pixelsPerMinute = 1.2; // 72px per hour
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Category Filter & Quick Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-1.5 overflow-x-auto text-xs">
-          <span className="text-slate-400 flex items-center gap-1 pl-1 pr-2 font-medium">
-            <Filter className="w-3.5 h-3.5" /> Filter:
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-lg border border-slate-200">
+        <div className="flex items-center gap-1 overflow-x-auto text-xs">
+          <span className="text-slate-400 flex items-center gap-1 pl-1 pr-1.5 font-medium text-[11px]">
+            <Filter className="w-3 h-3" /> Filter:
           </span>
           {[
             { id: 'all', label: 'All Slots' },
@@ -84,10 +84,10 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 selectedCategory === cat.id
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               {cat.label}
@@ -98,7 +98,7 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => onAddSlot()}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Event</span>
@@ -107,10 +107,10 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
       </div>
 
       {/* Grid Container */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
         {/* Day Column Headers */}
-        <div className="grid grid-cols-[60px_repeat(auto-fit,minmax(0,1fr))] border-b border-slate-200 bg-slate-50 sticky top-16 z-20">
-          <div className="p-3 text-center text-[11px] font-semibold text-slate-400 border-r border-slate-200">
+        <div className="grid grid-cols-[60px_repeat(auto-fit,minmax(0,1fr))] border-b border-slate-200 bg-slate-50 sticky top-14 z-20">
+          <div className="p-2.5 text-center text-[11px] font-medium text-slate-400 border-r border-slate-200">
             Time
           </div>
           {visibleDays.map((day) => {
@@ -126,10 +126,10 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
             return (
               <div
                 key={day}
-                className="p-3 text-center border-r border-slate-200 last:border-r-0 min-w-0"
+                className="p-2.5 text-center border-r border-slate-200 last:border-r-0 min-w-0"
               >
-                <p className="text-xs font-bold text-slate-900 truncate">{day}</p>
-                <p className="text-[10px] text-indigo-600 font-medium truncate">
+                <p className="text-xs font-semibold text-slate-900 truncate">{day}</p>
+                <p className="text-[10px] text-slate-500 font-normal truncate">
                   {studyHours > 0 ? `${studyHours.toFixed(1)}h study` : 'Rest day'}
                 </p>
               </div>
@@ -195,10 +195,10 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
                         style={{
                           top: `${topPx}px`,
                           height: `${heightPx}px`,
-                          borderLeftColor: slot.courseColor || '#6366f1',
-                          borderLeftWidth: '4px',
+                          borderLeftColor: slot.courseColor || '#52525b',
+                          borderLeftWidth: '3px',
                         }}
-                        className={`absolute left-1 right-1 rounded-lg border p-1.5 text-xs transition-all shadow-xs cursor-pointer hover:shadow-md hover:z-30 overflow-hidden ${
+                        className={`absolute left-1 right-1 rounded-md border p-1.5 text-xs transition-all cursor-pointer hover:border-slate-400 hover:z-30 overflow-hidden ${
                           slot.completed
                             ? 'bg-slate-100/90 text-slate-400 border-slate-200 opacity-60 line-through'
                             : `${catStyle.bg} ${catStyle.border}`
@@ -208,12 +208,12 @@ export const WeeklyGrid: React.FC<WeeklyGridProps> = ({
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1">
                               {slot.courseCode && (
-                                <span className="font-bold text-[10px] px-1 py-0.2 rounded bg-white/70 shadow-2xs text-slate-800 shrink-0">
+                                <span className="font-mono font-medium text-[10px] px-1 py-0.2 rounded bg-slate-100 text-slate-700 shrink-0">
                                   {slot.courseCode}
                                 </span>
                               )}
                               <span
-                                className={`font-semibold truncate text-[11px] ${
+                                className={`font-medium truncate text-[11px] ${
                                   slot.completed ? 'text-slate-500' : 'text-slate-900'
                                 }`}
                               >
