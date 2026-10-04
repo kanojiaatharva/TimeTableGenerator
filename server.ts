@@ -7,7 +7,7 @@ import { createServer as createViteServer } from 'vite';
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '10mb' }));
 
@@ -91,19 +91,34 @@ function generateFallbackTimetable(profile: any): any {
 
   const preferredHours = studyTimePreferences[profile.chronotype] || ['10:00', '14:00', '16:30', '19:00'];
 
+  const toMinutes = (t: string) => {
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const toTime = (mins: number) =>
+    `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+  const overlaps = (day: string, start: number, end: number) =>
+    slots.some(s => s.day === day && toMinutes(s.startTime) < end && start < toMinutes(s.endTime));
+
+  const STUDY_BLOCK_MINUTES = 90;
+
   coursesSorted.forEach((course: any, idx: number) => {
     const neededBlocks = Math.max(2, Math.round(course.weeklyStudyTargetHours / 1.5));
     for (let b = 0; b < neededBlocks; b++) {
-      const day = days[(idx * 2 + b) % days.length];
-      const start = preferredHours[b % preferredHours.length];
-      const [sh, sm] = start.split(':').map(Number);
-      const eh = String(sh + 1).padStart(2, '0');
-      const em = String((sm + 30) % 60).padStart(2, '0');
-      const end = `${eh}:${em}`;
+      // Find the first conflict-free (day, preferred hour) combination, starting from the spaced-out default
+      let placement: { day: string; start: number } | null = null;
+      for (let attempt = 0; attempt < days.length * preferredHours.length && !placement; attempt++) {
+        const day = days[(idx * 2 + b + Math.floor(attempt / preferredHours.length)) % days.length];
+        const startMins = toMinutes(preferredHours[(b + attempt) % preferredHours.length]);
+        if (!overlaps(day, startMins, startMins + STUDY_BLOCK_MINUTES)) {
+          placement = { day, start: startMins };
+        }
+      }
 
-      // Avoid exact duplicate time collision
-      const hasConflict = slots.some(s => s.day === day && s.startTime === start);
-      if (!hasConflict) {
+      if (placement) {
+        const day = placement.day;
+        const start = toTime(placement.start);
+        const end = toTime(placement.start + STUDY_BLOCK_MINUTES);
         slots.push({
           id: `slot-${slotCounter++}`,
           day,
@@ -123,7 +138,7 @@ function generateFallbackTimetable(profile: any): any {
 
   // 4. Add standard lunch break
   days.forEach((day: string) => {
-    if (!slots.some(s => s.day === day && s.startTime === '12:00')) {
+    if (!overlaps(day, toMinutes('12:00'), toMinutes('13:00'))) {
       slots.push({
         id: `slot-${slotCounter++}`,
         day,
@@ -501,7 +516,11 @@ Format: JSON with { techniqueName: string, actionableGuidance: string, recommend
 
 // Vite middleware and static serving
 async function startServer() {
-  if (process.env.NODE_ENV !== 'production') {
+  // Treat the bundled build (dist/server.cjs) as production even if NODE_ENV isn't set (e.g. on Windows)
+  const isProduction =
+    process.env.NODE_ENV === 'production' || (process.argv[1] ?? '').endsWith('.cjs');
+
+  if (!isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
